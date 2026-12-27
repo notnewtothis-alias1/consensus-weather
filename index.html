@@ -210,13 +210,13 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="viewSourcesBtn" class="px-3 py-1.5 rounded-xl bg-slate-900/65 hover:bg-slate-800/80 border border-white/15 text-xs font-semibold text-slate-100 active:scale-95 transition">
+        <button id="viewSourcesBtn" type="button" class="whitespace-nowrap shrink-0 px-3 py-1.5 rounded-xl bg-slate-900/65 hover:bg-slate-800/80 border border-white/15 text-xs font-semibold text-slate-100 active:scale-95 transition">
           View Sources
         </button>
-        <button id="unitToggleBtn" class="px-2.5 py-1.5 rounded-xl bg-slate-900/65 hover:bg-slate-800/80 border border-white/15 text-xs font-bold text-sky-300 active:scale-95 transition" title="Toggle °F / °C">
+        <button id="unitToggleBtn" type="button" class="whitespace-nowrap shrink-0 px-2.5 py-1.5 rounded-xl bg-slate-900/65 hover:bg-slate-800/80 border border-white/15 text-xs font-bold text-sky-300 active:scale-95 transition" title="Toggle °F / °C">
           °F
         </button>
-        <button id="refreshBtn" class="p-2 rounded-xl bg-slate-900/65 hover:bg-slate-800/80 border border-white/15 text-slate-200 active:scale-95 transition" title="Refresh forecast" aria-label="Refresh forecast">
+        <button id="refreshBtn" type="button" class="shrink-0 p-2 rounded-xl bg-slate-900/65 hover:bg-slate-800/80 border border-white/15 text-slate-200 active:scale-95 transition" title="Refresh forecast" aria-label="Refresh forecast">
           <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
@@ -225,13 +225,13 @@
     </header>
 
     <!-- Saved Cities Bar -->
-    <nav class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5" aria-label="Saved cities">
-      <button id="nearbyBtn" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/65 text-slate-200 border border-white/15 hover:bg-slate-800/80 active:scale-95 transition">
+    <nav class="flex flex-nowrap items-center gap-2 w-full overflow-x-auto no-scrollbar py-1" style="-webkit-overflow-scrolling: touch;" aria-label="Saved cities">
+      <button id="nearbyBtn" type="button" class="shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/65 text-slate-200 border border-white/15 hover:bg-slate-800/80 active:scale-95 transition">
         <span>📍</span>
         <span id="nearbyBtnLabel">Nearby</span>
       </button>
-      <div id="cityPillsContainer" class="flex items-center gap-2"></div>
-      <button id="addCityBtn" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/15 text-slate-200 border border-dashed border-white/25 active:scale-95 transition">
+      <div id="cityPillsContainer" class="flex flex-nowrap items-center gap-2 shrink-0"></div>
+      <button id="addCityBtn" type="button" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/15 text-slate-200 border border-dashed border-white/25 active:scale-95 transition">
         + Add City
       </button>
     </nav>
@@ -382,13 +382,13 @@
       </section>
 
       <!-- Collapsible More Details Drawer (Peripheral + Wind/Gusts + AQI) -->
-      <section class="glass-card rounded-3xl overflow-hidden">
-        <button id="moreDetailsToggle" class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between text-left hover:bg-white/5 transition" aria-expanded="false">
+      <section id="moreDetailsSection" class="glass-card rounded-3xl overflow-hidden">
+        <button id="moreDetailsToggle" type="button" class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between text-left hover:bg-white/5 active:bg-white/10 transition cursor-pointer" aria-expanded="false" aria-controls="moreDetailsContent">
           <div>
             <div class="text-xs font-bold uppercase tracking-wider text-slate-200">More Details</div>
             <div class="text-[11px] text-slate-400">Wind &amp; gusts, air quality, sunrise/sunset, moon, dew point &amp; pressure</div>
           </div>
-          <svg id="moreDetailsChevron" class="w-4 h-4 text-slate-300 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <svg id="moreDetailsChevron" class="w-4 h-4 shrink-0 text-slate-300 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
           </svg>
         </button>
@@ -1657,15 +1657,15 @@
       }
 
       if (state.activeCityId === '__nearby__' && state.nearbyCity) {
-        nearbyBtn.className = 'shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-400 text-slate-950 shadow-md shadow-sky-400/20 active:scale-95 transition';
+        nearbyBtn.className = 'shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-sky-400 text-slate-950 shadow-md shadow-sky-400/20 active:scale-95 transition';
       } else {
-        nearbyBtn.className = 'shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/65 text-slate-200 border border-white/15 hover:bg-slate-800/80 active:scale-95 transition';
+        nearbyBtn.className = 'shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900/65 text-slate-200 border border-white/15 hover:bg-slate-800/80 active:scale-95 transition';
       }
 
       container.innerHTML = state.cities.map((c) => {
         const active = c.id === state.activeCityId;
         return `
-          <button data-city-id="${escapeHtml(c.id)}" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition active:scale-95 ${
+          <button type="button" data-city-id="${escapeHtml(c.id)}" class="shrink-0 whitespace-nowrap px-3.5 py-1.5 rounded-full text-xs font-semibold transition active:scale-95 ${
             active
               ? 'bg-sky-400 text-slate-950 shadow-md shadow-sky-400/20'
               : 'bg-slate-900/65 text-slate-200 border border-white/15 hover:bg-slate-800/80'
@@ -3568,6 +3568,9 @@
     }
 
     function wireEventListeners() {
+      const sourcesModal = document.getElementById('sourcesModal');
+      const addCityModal = document.getElementById('addCityModal');
+
       // Refresh & Units
       document.getElementById('refreshBtn').addEventListener('click', () => loadWeather());
 
@@ -3630,6 +3633,68 @@
       });
 
       // Reset Graph Layers to Defaults
+      document.getElementById('resetMetricsBtn').addEventListener('click', () => {
+        state.activeGraphMetrics.clear();
+        DEFAULT_METRICS.forEach((m) => state.activeGraphMetrics.add(m));
+        savePrefs();
+        renderMetricToggles();
+        renderHourlyChartsAndStrip();
+      });
+
+      // Collapsible More Details Drawer
+      document.getElementById('moreDetailsToggle').addEventListener('click', () => {
+        const content = document.getElementById('moreDetailsContent');
+        const chevron = document.getElementById('moreDetailsChevron');
+        const toggleBtn = document.getElementById('moreDetailsToggle');
+        const willOpen = content.classList.contains('hidden') || content.style.display === 'none';
+        content.classList.toggle('hidden', !willOpen);
+        content.style.display = willOpen ? 'block' : 'none';
+        chevron.style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+        toggleBtn.setAttribute('aria-expanded', String(willOpen));
+        if (willOpen) {
+          requestAnimationFrame(() => {
+            content.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        }
+      });
+
+      // View Sources Modal
+      document.getElementById('viewSourcesBtn').addEventListener('click', () => {
+        sourcesModal.classList.remove('hidden');
+      });
+      document.getElementById('closeSourcesModal').addEventListener('click', () => {
+        sourcesModal.classList.add('hidden');
+      });
+      sourcesModal.addEventListener('click', (e) => {
+        if (e.target === sourcesModal) sourcesModal.classList.add('hidden');
+      });
+
+      // Manage Cities Modal & Search
+      document.getElementById('addCityBtn').addEventListener('click', () => {
+        renderSavedCitiesModalList();
+        document.getElementById('citySearchResults').innerHTML = '';
+        addCityModal.classList.remove('hidden');
+        setTimeout(() => document.getElementById('citySearchInput').focus(), 50);
+      });
+      document.getElementById('closeAddCityModal').addEventListener('click', () => {
+        addCityModal.classList.add('hidden');
+      });
+      addCityModal.addEventListener('click', (e) => {
+        if (e.target === addCityModal) addCityModal.classList.add('hidden');
+      });
+      document.getElementById('citySearchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        searchCities(document.getElementById('citySearchInput').value);
+      });
+
+      // Close Modals on Escape
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          sourcesModal.classList.add('hidden');
+          addCityModal.classList.add('hidden');
+        }
+      });
+
       // Pause rain/snow particle canvas when tab is hidden & auto-refresh when waking after 15+ min
       document.addEventListener('visibilitychange', () => {
         const { type, intensity } = state.precipAnimParams;
